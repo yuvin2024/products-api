@@ -5,28 +5,30 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+
 @RestController
 //@RequestMapping("/products")
 
 
 public class ProductController {
+    private final productService productService;
 
-    @Autowired
-    private productService productService;
+    public ProductController(productService productService) {
+        this.productService = productService;
+    }
 
     @GetMapping("/products")
-    public List<Product> getAllProducts(){
+    public List<Product> getAllProducts() {
         return productService.getAllProducts();
     }
 
-
-    @GetMapping ("/products/{id}")
-    public  Product getProductById(@PathVariable Long id){
-        return productService.getProductById(id). orElse (null);
+    @GetMapping("/products/{id}")
+    public Product getProductById(@PathVariable Long id) {
+        return productService.getProductById(id).orElse(null);
     }
 
     @PostMapping("/products")
-    public Product addProduct(@RequestBody DigitalProduct product){
+    public Product addProduct(@RequestBody DigitalProduct product) {
         return productService.addProduct(product);
     }
 
@@ -34,13 +36,17 @@ public class ProductController {
     public void deleteProduct(@PathVariable Long id) {
         productService.deleteProduct(id);
     }
+
     @GetMapping("/products/search")
     public List<Product> search(@RequestParam String name) {
         return productService.findByName(name);
     }
+
     @GetMapping("/products/summaries")
-    public List<String> getSummaries(){
+    public List<String> getSummaries() {
         return productService.getAllSummaries();
     }
 
 }
+
+
